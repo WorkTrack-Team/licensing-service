@@ -1,0 +1,11 @@
+# Файл для локальной разработки
+# Используется автоматически при запуске docker-compose up
+
+services:
+  licensing-api:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+    volumes:
+      - ../src/Licensing.Api:/app/src/Licensing.Api
+    command: dotnet watch run --project /app/src/Licensing.Api/Licensing.Api.csproj

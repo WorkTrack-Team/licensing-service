@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package licensing.features;
+
+option csharp_namespace = "Licensing.Contracts.Protos";
+
+// Сервис для проверки доступа к фичам лицензии
+service LicensingFacade {
+  // Проверяет, имеет ли арендатор доступ к указанной фиче
+  rpc CheckFeatureAccess (CheckFeatureAccessRequest) returns (CheckFeatureAccessResponse);
+  
+  // Проверяет, имеет ли арендатор доступ ко всем указанным фичам
+  rpc CheckAllFeaturesAccess (CheckAllFeaturesAccessRequest) returns (CheckFeatureAccessResponse);
+  
+  // Получает информацию о лицензии арендатора
+  rpc GetLicenseInfo (GetLicenseInfoRequest) returns (GetLicenseInfoResponse);
+}
+
+// Запрос для проверки доступа к одной фиче
+message CheckFeatureAccessRequest {
+  string tenant_id = 1;
+  string feature_key = 2;
+}
+
+// Запрос для проверки доступа ко всем фичам
+message CheckAllFeaturesAccessRequest {
+  string tenant_id = 1;
+  repeated string feature_keys = 2;
+}
+
+// Запрос для получения информации о лицензии
+message GetLicenseInfoRequest {
+  string tenant_id = 1;
+}
+
+// Ответ с результатом проверки доступа
+message CheckFeatureAccessResponse {
+  bool has_access = 1;
+  string reason = 2; // Причина отказа (если has_access = false)
+}
+
+// Ответ с информацией о лицензии
+message GetLicenseInfoResponse {
+  string license_id = 1;
+  string tenant_id = 2;
+  string plan_id = 3;
+  string status = 4;
+  bool is_active = 5;
+  int64 trial_ends_at = 6; // Unix timestamp, 0 если не установлено
+  int64 expires_at = 7; // Unix timestamp, 0 если не установлено
+}
+
